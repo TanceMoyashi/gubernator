@@ -1,0 +1,1 @@
+{"profiles":[{"cdp_port":9222,"expected_account":{"account_id":"your-account-id","service":"example-service"},"name":"main","user_data_dir":"/home/op/.browser-profile"},{"cdp_port":9225,"expected_account":null,"name":"dummy","user_data_dir":"/home/op/profiles/dummy"}]}

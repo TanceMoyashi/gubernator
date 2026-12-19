@@ -1,0 +1,321 @@
+{
+  "profiles": [
+    {
+      "account_check": {
+        "js": "() => document.querySelector('.current-user')?.dataset.accountId || null",
+        "service": "example"
+      },
+      "author_selector": ".author-name",
+      "id_link_selector": "a.permalink",
+      "id_pattern": "/status/(\\d+)",
+      "item_selector": "article.post",
+      "match": "https://example.com/",
+      "post": {
+        "home_url": "https://example.com/",
+        "plugin": "example_post.py",
+        "selectors": {
+          "body": "[data-testid='composer-body']",
+          "close": "[data-testid='composer-close']",
+          "composer": "[data-testid='composer-open']",
+          "discard": "[data-testid='composer-discard']",
+          "media": "input[type='file']",
+          "media_ready": "[data-testid='media-preview']",
+          "profile_link": "[data-testid='profile-link']",
+          "submit": "[data-testid='composer-submit']"
+        }
+      },
+      "reply": {
+        "home_url": "https://example.com/",
+        "plugin": "example_reply.py",
+        "selectors": {
+          "body": "[data-testid='composer-body']",
+          "close": "[data-testid='composer-close']",
+          "composer": "[data-testid='reply-open']",
+          "discard": "[data-testid='composer-discard']",
+          "media": "input[type='file']",
+          "media_ready": "[data-testid='media-preview']",
+          "submit": "[data-testid='composer-submit']"
+        },
+        "target_url_template": "https://example.com/{author}/status/{id}"
+      },
+      "search": {
+        "live_param": "&f=live",
+        "metrics": {
+          "likes": {
+            "label_pattern": "([0-9][0-9,.]*\\s*[KkMm万]?)\\s*(?:Likes?|いいね)",
+            "selector": "[data-testid='like']"
+          },
+          "replies": "[data-testid='reply']",
+          "reposts": "[data-testid='retweet']"
+        },
+        "url_template": "https://example.com/search?q={q}"
+      },
+      "service": "example",
+      "session_checks": {
+        "login_form": "() => Boolean(document.querySelector('a[href*=\"/login\"]'))"
+      },
+      "slide": {
+        "end_selector": ".end-of-feed",
+        "scroll_ratio": 0.9,
+        "scroll_target": "main",
+        "sticky_top": 0
+      },
+      "text_selector": ".post-text",
+      "time_selector": "time",
+      "listing": {
+        "home_url": "https://example.com/",
+        "sell_url": "https://example.com/sell",
+        "plugin": "example_listing.py",
+        "selectors": {
+          "title": "input[name=title]",
+          "description": "textarea[name=description]",
+          "price": "input[name=price]",
+          "media": "input[type=file]"
+        }
+      },
+      "quote": {
+        "home_url": "https://example.com/",
+        "plugin": "example_quote.py",
+        "target_url_template": "https://example.com/{author}/status/{id}",
+        "selectors": {
+          "body": "[data-testid='composer-body']",
+          "close": "[data-testid='composer-close']",
+          "composer": "[data-testid='repost-open']",
+          "discard": "[data-testid='composer-discard']",
+          "media": "input[type='file']",
+          "media_ready": "[data-testid='media-preview']",
+          "profile_link": "[data-testid='profile-link']",
+          "submit": "[data-testid='composer-submit']",
+          "quote_menu": "[data-testid='quote-menu']"
+        }
+      },
+      "reaction": {
+        "home_url": "https://example.com/",
+        "plugin": "example_reaction.py",
+        "target_url_template": "https://example.com/{author}/status/{id}",
+        "selectors": {
+          "liked": "[data-testid='unlike']",
+          "unliked": "[data-testid='like']"
+        }
+      },
+      "follow": {
+        "home_url": "https://example.com/",
+        "plugin": "example_follow.py",
+        "profile_url_template": "https://example.com/{account}",
+        "selectors": {
+          "scope": "[data-testid='profile']",
+          "following": "[data-testid='unfollow']",
+          "not_following": "[data-testid='follow']",
+          "confirm": "[data-testid='follow-confirm']"
+        }
+      }
+    },
+    {
+      "_comment": "The igpost plugin attaches photos before advancing through the editor with next to reach the caption field. Adapt these example selectors locally.",
+      "service": "example-photo",
+      "match": "https://photo.example/",
+      "account_check": {
+        "js": "() => document.querySelector('.current-user')?.dataset.accountId || null",
+        "service": "example-photo"
+      },
+      "igpost": {
+        "home_url": "https://photo.example/",
+        "plugin": "example_igpost.py",
+        "selectors": {
+          "body": "div[contenteditable='true']",
+          "close": "[data-testid='composer-close']",
+          "composer": "[data-testid='composer-open']",
+          "discard": "[data-testid='composer-discard']",
+          "media": "input[type='file']",
+          "media_ready": "[data-testid='media-preview']",
+          "submit": "[data-testid='composer-submit']",
+          "next": "[data-testid='editor-next']"
+        }
+      }
+    },
+    {
+      "_comment": "Unverified example. Check account detection, editor selectors and save URL after login. Submit must select only the draft save button.",
+      "service": "note",
+      "match": "note.com",
+      "account_check": {
+        "service": "note",
+        "js": "() => { const link = document.querySelector('header a[href]:has(img), nav a[href]:has(img)'); if (!link || link.origin !== location.origin) return null; return link.pathname.match(/^[/]([A-Za-z0-9_-]+)[/]?$/)?.[1] ?? null; }"
+      },
+      "session_checks": {
+        "login_screen": "() => location.pathname === '/login'"
+      },
+      "note": {
+        "plugin": "example_note_draft.py",
+        "home_url": "https://note.com/notes/new",
+        "draft_url_pattern": "/notes/([A-Za-z0-9_-]+)/edit",
+        "edit_url_template": "https://note.com/notes/{id}/edit",
+        "confirmation_wait_seconds": 15,
+        "selectors": {
+          "title": "textarea[placeholder*='記事タイトル'], [data-placeholder='記事タイトル']",
+          "body": "[contenteditable='true']",
+          "submit": "button:text-is('下書き保存')",
+          "close": "button[aria-label='閉じる']",
+          "discard": "button:text-is('破棄')"
+        }
+      }
+    },
+    {
+      "service": "mastodon",
+      "match": "mstdn.jp",
+      "item_selector": ".status, .detailed-status",
+      "text_selector": ".status__content",
+      "author_selector": ".display-name__account",
+      "time_selector": "time",
+      "id_link_selector": "a.status__relative-time, a.detailed-status__datetime",
+      "id_pattern": "/(\\d+)$",
+      "account_check": {
+        "service": "mastodon",
+        "js": "() => { const el = document.getElementById('initial-state'); if (el) { try { const data = JSON.parse(el.textContent || ''); const account = data && data.me && data.accounts ? data.accounts[data.me] : null; if (account && typeof account.username === 'string' && account.username) return account.username; } catch (e) {} } const link = document.querySelector('.navigation-panel a[href^=\"/@\"], .compose-panel a[href^=\"/@\"]'); if (link) { const m = (link.getAttribute('href') || '').match(/^\\/@([^/]+)$/); if (m) return decodeURIComponent(m[1]); } return null; }"
+      },
+      "session_checks": {
+        "logged_out": "() => { const el = document.getElementById('initial-state'); if (!el) return false; try { const data = JSON.parse(el.textContent || ''); return !data.me; } catch (e) { return false; } }"
+      },
+      "post": {
+        "plugin": "example_mastodon_post.py",
+        "home_url": "https://mstdn.jp/home",
+        "selectors": {
+          "composer": ".compose-form textarea.autosuggest-textarea__textarea",
+          "body": ".compose-form textarea.autosuggest-textarea__textarea",
+          "media": ".compose-form input[type='file']",
+          "media_ready": ".compose-form .compose-form__upload",
+          "submit": ".compose-form__publish-button-wrapper button",
+          "profile_link": "a.account__display-name[href^='/@']",
+          "close": ".compose-form textarea.autosuggest-textarea__textarea"
+        }
+      },
+      "reply": {
+        "plugin": "example_mastodon_reply.py",
+        "home_url": "https://mstdn.jp/home",
+        "target_url_template": "https://mstdn.jp/@{author}/{id}",
+        "selectors": {
+          "composer": "button[aria-label='返信'], button[aria-label='Reply']",
+          "body": ".compose-form textarea.autosuggest-textarea__textarea",
+          "media": ".compose-form input[type='file']",
+          "media_ready": ".compose-form .compose-form__upload",
+          "submit": ".compose-form__publish-button-wrapper button",
+          "close": ".reply-indicator__cancel"
+        }
+      },
+      "reaction": {
+        "plugin": "example_mastodon_reaction.py",
+        "home_url": "https://mstdn.jp/home",
+        "target_url_template": "https://mstdn.jp/@{author}/{id}",
+        "selectors": {
+          "liked": "button.star-icon.active",
+          "unliked": "button.star-icon:not(.active)"
+        }
+      },
+      "follow": {
+        "plugin": "example_mastodon_follow.py",
+        "home_url": "https://mstdn.jp/home",
+        "profile_url_template": "https://mstdn.jp/@{account}",
+        "selectors": {
+          "scope": ".account__header__tabs__buttons",
+          "following": "button.button",
+          "not_following": "button.button"
+        }
+      },
+      "search": {
+        "url_template": "https://mstdn.jp/search?q={q}",
+        "metrics": {
+          "replies": ".status__action-bar > div:has(> button[aria-label='返信']), .status__action-bar > div:has(> button[aria-label='Reply'])",
+          "boosts": ".status__action-bar > div:has(> button[aria-label='ブースト']), .status__action-bar > div:has(> button[aria-label='Boost'])",
+          "favourites": ".status__action-bar > div:has(> button[aria-label='お気に入り']), .status__action-bar > div:has(> button[aria-label='Favourite']), .status__action-bar > div:has(> button[aria-label='Favorite'])"
+        }
+      }
+    },
+    {
+      "name": "Bluesky",
+      "match": "bsky.app",
+      "id_pattern": "/post/([a-z0-9]+)$",
+      "id_value_pattern": "^[a-z0-9]+$",
+      "id_bare_pattern": "[a-z0-9]+",
+      "item_selector": "[data-testid^='feedItem-by-'], [data-testid^='postThreadItem-by-']",
+      "text_selector": "div[dir='auto']",
+      "author_selector": "a[href^='/profile/']:not([href*='/post/'])",
+      "time_selector": "time",
+      "id_link_selector": "a[href*='/post/']:not([href$='/liked-by']):not([href$='/reposted-by']):not([href$='/quotes'])",
+      "account_check": {
+        "service": "bluesky",
+        "js": "() => { try { const raw = localStorage.getItem('BSKY_STORAGE'); if (!raw) return null; const session = JSON.parse(raw).session; const account = session && session.currentAccount; return (account && account.handle) || null; } catch (e) { return null; } }"
+      },
+      "session_checks": {
+        "logged_out": "() => { try { const raw = localStorage.getItem('BSKY_STORAGE'); if (!raw) return true; const session = JSON.parse(raw).session; return !(session && session.currentAccount && session.currentAccount.handle); } catch (e) { return false; } }"
+      },
+      "post": {
+        "plugin": "example_bluesky_post.py",
+        "home_url": "https://bsky.app/",
+        "selectors": {
+          "composer": "button[aria-label='Compose new post']",
+          "body": "div.tiptap.ProseMirror[contenteditable='true']",
+          "submit": "button[data-testid='composerPublishBtn']",
+          "close": "button[aria-label='Cancel']",
+          "discard": "button[aria-label='Discard']",
+          "profile_link": "a[href^='/profile/']"
+        }
+      },
+      "reply": {
+        "plugin": "example_bluesky_reply.py",
+        "home_url": "https://bsky.app/",
+        "target_url_template": "https://bsky.app/profile/{author}/post/{id}",
+        "selectors": {
+          "composer": "button[data-testid='replyBtn']",
+          "body": "div.tiptap.ProseMirror[contenteditable='true']",
+          "submit": "button[data-testid='composerPublishBtn']",
+          "close": "button[aria-label='Cancel']",
+          "discard": "button[aria-label='Discard']"
+        }
+      },
+      "reaction": {
+        "plugin": "example_bluesky_reaction.py",
+        "home_url": "https://bsky.app/",
+        "target_url_template": "https://bsky.app/profile/{author}/post/{id}",
+        "states": [
+          "liked",
+          "unliked"
+        ],
+        "selectors": {
+          "liked": "button[data-testid='likeBtn']:has(svg path[fill='#EC4899' i])",
+          "unliked": "button[data-testid='likeBtn']:has(svg path[fill='#667B99' i])"
+        }
+      },
+      "follow": {
+        "plugin": "example_bluesky_follow.py",
+        "home_url": "https://bsky.app/",
+        "profile_url_template": "https://bsky.app/profile/{account}",
+        "states": [
+          "following",
+          "not_following"
+        ],
+        "selectors": {
+          "following": "button[data-testid='unfollowBtn']",
+          "not_following": "button[data-testid='followBtn']"
+        }
+      },
+      "search": {
+        "url_template": "https://bsky.app/search?q={q}",
+        "metrics": {
+          "replies": {
+            "selector": "button[data-testid='replyBtn']",
+            "label_pattern": "\\(([\\d,]+) repl(?:y|ies)\\)"
+          },
+          "reposts": {
+            "selector": "button[data-testid='repostBtn']"
+          },
+          "likes": {
+            "selector": "button[data-testid='likeBtn']",
+            "label_pattern": "\\(([\\d,]+) likes?\\)"
+          }
+        },
+        "item_selector": "div[role='link']:has([data-testid='postText'])",
+        "text_selector": "[data-testid='postText']"
+      },
+      "service": "bluesky"
+    }
+  ]
+}

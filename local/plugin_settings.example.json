@@ -1,0 +1,14 @@
+{
+  "_comment": "Example plugin settings file. Real files live outside this repository at ~/local/plugin_settings/<service>/<profile>.json (directories 0700, file 0600, owned by the operating user) and are read by the core only. Remove this _comment key in a real file: the loader accepts only the keys shown below. Never put credential values (passwords, tokens, cookies, 2FA seeds) in a settings file; such key names are rejected. credential_ref is a name only and is never resolved by gubernator.",
+  "account_id": "alice",
+  "credential_ref": "example-main",
+  "flow": {
+    "confirmation_wait_seconds": 10
+  },
+  "login_method": {
+    "type": "direct"
+  },
+  "session": {
+    "expired_check": "login_form"
+  }
+}

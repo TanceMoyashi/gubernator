@@ -1,0 +1,29 @@
+services:
+  browser-core:
+    build: .
+    container_name: browser-core
+    init: true
+    restart: unless-stopped
+    # Chromium renders into /dev/shm; the Docker default (64MB) is too small.
+    shm_size: "2gb"
+    hostname: browser-core
+    environment:
+      TZ: "${TZ:-Asia/Tokyo}"
+    ports:
+      # Published on the host's localhost only; never exposed to the LAN.
+      # Inside the container the services themselves listen on loopback;
+      # supervisor.py runs socat forwarders (9223->9222, 5901->5900) to
+      # bridge the published ports to those loopback listeners.
+      - "127.0.0.1:9222:9223"
+      - "127.0.0.1:5900:5901"
+    volumes:
+      # Persistent state lives on the host so the container can be rebuilt
+      # or replaced without losing the browser profile, scripts or exports.
+      - ./profile:/home/op/.browser-profile
+      - ./scripts:/home/op/scripts
+      - ./exports:/home/op/exports
+      - ./local:/home/op/local
+      - ./config:/home/op/config:ro
+      - ./profiles:/home/op/profiles
+      - ./state:/home/op/state
+      - ./post_media:/home/op/post_media:ro

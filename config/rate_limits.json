@@ -1,0 +1,40 @@
+{
+  "defaults": {
+    "post": {
+      "hour": 5,
+      "day": 20
+    },
+    "reply": {
+      "hour": 5,
+      "day": 20
+    },
+    "quote": {
+      "hour": 5,
+      "day": 20
+    },
+    "listing": {
+      "hour": 2,
+      "day": 5
+    },
+    "reaction": {
+      "hour": 5,
+      "day": 12
+    },
+    "follow": {
+      "hour": 5,
+      "day": 12
+    },
+    "note": {
+      "hour": 2,
+      "day": 5
+    },
+    "igpost": {
+      "hour": 5,
+      "day": 20
+    }
+  },
+  "profiles": {},
+  "consecutive_failures": 3,
+  "reconcile_minutes": 10,
+  "reconcile_max_scrolls": 3
+}

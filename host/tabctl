@@ -1,0 +1,3 @@
+#!/bin/bash
+# Host-side wrapper: run tabctl inside the browser-core container.
+exec docker exec browser-core /opt/venv/bin/python /home/op/scripts/tabctl.py "$@"

@@ -1,0 +1,62 @@
+gubernator
+==========
+
+This project is licensed under the Apache License 2.0 (see LICENSE).
+The following notices apply to third-party software that gubernator
+works with but does not contain.
+
+Chromium
+--------
+
+This project does not include Chromium code, and this repository does
+not distribute Chromium. gubernator drives a Chromium browser over the
+Chrome DevTools Protocol (CDP). In the provided container setup,
+Chromium is obtained separately from this project's code: the
+Dockerfile installs the Debian "chromium" package when the image is
+built, so a built image contains Chromium as packaged by Debian.
+
+Chromium is a separate work, copyright The Chromium Authors, and is
+available under a BSD-style license. Its license terms are Chromium's
+own and are not changed by this project's license.
+
+The container image defined by this project's Dockerfile installs
+Chromium from the Debian package repositories when the image is built
+(the "chromium" package). The Debian package ships Chromium's own
+copyright and license notices (inside the image, see
+/usr/share/doc/chromium/copyright), and those notices remain in place
+in the built image. The same applies to the other third-party packages
+the image assembles from Debian and from PyPI (such as Playwright and
+Pillow): each is governed by its own license, and its notices ship with
+the package itself.
+
+---
+
+gubernator は Apache License 2.0 の下で提供されます（LICENSE を参照）。
+以下は、gubernator が利用するが内包はしない、第三者ソフトウェアに
+関する表示です。
+
+Chromium について
+----------------
+
+本プロジェクトは Chromium のコードを含まず、このリポジトリ自体が
+Chromium を配布するものでもありません。gubernator は Chromium
+ブラウザを Chrome DevTools Protocol（CDP）経由で操作します。同梱の
+コンテナ構成では、Chromium は本プロジェクトのコードとは別に
+入手されます。Dockerfile がイメージ構築時に Debian の "chromium"
+パッケージを導入するため、構築されたイメージには Debian の
+パッケージとしての Chromium が含まれます。
+
+Chromium は The Chromium Authors の著作物である独立したソフトウェア
+で、BSD スタイルのライセンスの下で提供されています。その条件は
+Chromium 自身のものであり、本プロジェクトのライセンスによって
+変わることはありません。
+
+本プロジェクトの Dockerfile が定義するコンテナイメージは、イメージ
+構築時に Debian のパッケージリポジトリから Chromium を導入します
+（"chromium" パッケージ）。Debian のパッケージには Chromium 自身の
+著作権・ライセンス表示が含まれており（イメージ内では
+/usr/share/doc/chromium/copyright を参照）、構築されたイメージ内でも
+その表示はそのまま残ります。イメージが Debian や PyPI から集める
+その他の第三者パッケージ（Playwright や Pillow 等）についても同様で、
+各パッケージはそれぞれのライセンスに従い、表示はパッケージ自体に
+含まれます。

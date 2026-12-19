@@ -1,0 +1,37 @@
+# Runtime state — never commit
+profile/
+profiles/
+state/
+exports/
+post_media/
+__pycache__/
+*.pyc
+
+# Local-only configuration and site definitions (may contain account
+# identifiers and site-specific selectors)
+config/profiles.json
+launcher/launcher.json
+launcher/token
+local/plugin_settings/
+local/site_profiles.json
+local/site_profiles.json.bak*
+local/baseline.json
+local/baseline.lock
+local/*.py
+!local/example_post.py
+!local/example_post_full.py
+!local/example_reply.py
+!local/example_quote.py
+!local/example_reaction.py
+!local/example_follow.py
+!local/example_igpost.py
+!local/example_note_draft.py
+!local/example_listing.py
+!local/example_mastodon_post.py
+!local/example_mastodon_reply.py
+!local/example_mastodon_reaction.py
+!local/example_mastodon_follow.py
+!local/example_bluesky_post.py
+!local/example_bluesky_reply.py
+!local/example_bluesky_reaction.py
+!local/example_bluesky_follow.py
